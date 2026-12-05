@@ -16,7 +16,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const CraftScene = dynamic(() => import('@/components/3d/CraftScene'), { ssr: false });
 
-const STOPS = [
+export const CRAFT_STOPS = [
   { title: 'The piece', body: 'A heritage ring in 22K gold, set with a chrysoberyl cat’s eye. Every detail you are about to see is finished by hand.' },
   { title: 'Milgrain and twisted wire', body: 'A knurled wheel raises a row of tiny beads along the bezel. Below it, two strands of drawn wire are twisted into a rope.' },
   { title: 'Granulation', body: 'Three grains of gold on each shoulder, fused to the surface without solder — one of the oldest techniques in Indian goldsmithing.' },
@@ -108,10 +108,10 @@ export default function Craftsmanship() {
               Crafted down to the smallest detail
             </span>
             <div className={styles.stops} aria-live="polite">
-              {STOPS.map((s, i) => (
+              {CRAFT_STOPS.map((s, i) => (
                 <div key={s.title} className={styles.stop} data-active={i === active} aria-hidden={i !== active}>
                   <span className="micro muted">
-                    {String(i + 1).padStart(2, '0')} / {String(STOPS.length).padStart(2, '0')}
+                    {String(i + 1).padStart(2, '0')} / {String(CRAFT_STOPS.length).padStart(2, '0')}
                   </span>
                   <h3>{s.title}</h3>
                   <p className="body small">{s.body}</p>
@@ -119,7 +119,7 @@ export default function Craftsmanship() {
               ))}
             </div>
             <div className={styles.counter} aria-hidden="true">
-              {STOPS.map((s, i) => (
+              {CRAFT_STOPS.map((s, i) => (
                 <span key={s.title} data-active={i === active} />
               ))}
             </div>

@@ -1,0 +1,265 @@
+/* The phone home page. Everything here is laid out for one hand and a 320–819px screen. */
+.home {
+  background: var(--ivory);
+}
+
+/* ---------- 1 · hero ---------- */
+.hero {
+  padding: calc(var(--header-h) + 28px) var(--margin) 48px;
+  /* flat ivory: the photograph is multiplied onto it, so its studio ground disappears */
+  background: var(--ivory);
+}
+.heroTitle {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(2.9rem, 13vw, 4.4rem);
+  line-height: 0.96;
+  letter-spacing: -0.015em;
+}
+.heroTitle em,
+.title em {
+  color: var(--gold);
+}
+.heroImage {
+  margin: 8px calc(var(--margin) * -1) 0;
+}
+.heroImage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+.heroCopy {
+  margin-top: -4px;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.actions {
+  margin-top: 28px;
+  display: grid;
+  gap: 10px;
+}
+.facts {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.facts li + li {
+  padding-left: 12px;
+  border-left: 1px solid var(--hairline);
+}
+
+/* ---------- shared section rhythm ---------- */
+.section {
+  padding-block: 72px 64px;
+  border-top: 1px solid var(--hairline);
+}
+.head {
+  padding-inline: var(--margin);
+  display: grid;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.title {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(2.2rem, 9.5vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.lead {
+  font-size: 0.98rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.more {
+  padding: 22px var(--margin) 0;
+}
+
+/* ---------- swipeable rows ---------- */
+.rail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--margin);
+  padding: 2px var(--margin) 6px;
+  scrollbar-width: none;
+}
+.rail::-webkit-scrollbar {
+  display: none;
+}
+.rail > li {
+  scroll-snap-align: start;
+  flex: none;
+}
+.rail a {
+  display: grid;
+  height: 100%;
+}
+
+/* stones */
+.stoneCard {
+  width: 40vw;
+  max-width: 190px;
+}
+.stoneCard a {
+  justify-items: center;
+  text-align: center;
+  gap: 4px;
+  padding: 26px 12px 20px;
+  background: var(--porcelain);
+  border: 1px solid var(--hairline);
+}
+.gem {
+  width: 62px;
+  height: 62px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.9) 0, rgba(255, 255, 255, 0) 22%),
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--gem) 70%, #fff) 0%, var(--gem) 48%, color-mix(in srgb, var(--gem) 55%, #000) 100%);
+  box-shadow: 0 10px 18px -8px color-mix(in srgb, var(--gem) 60%, transparent), inset 0 -4px 10px rgba(0, 0, 0, 0.18);
+}
+.stoneName {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+.stoneMeta {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+.stonePlanet {
+  margin-top: 6px;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* pieces */
+.pieceCard {
+  width: 72vw;
+  max-width: 340px;
+}
+.pieceCard a {
+  gap: 6px;
+}
+.pieceImage {
+  display: block;
+  background: var(--pearl);
+  margin-bottom: 10px;
+}
+.pieceName {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  line-height: 1.1;
+}
+.pieceMeta {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ---------- 3 · finder: the one dark band on the page ---------- */
+.finder {
+  padding: 64px var(--margin);
+  background: var(--ink);
+  color: var(--ivory);
+  display: grid;
+  gap: 16px;
+}
+.finderLabel {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+.finderTitle {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(2.3rem, 10vw, 3.1rem);
+  line-height: 1;
+}
+.finderCopy {
+  font-size: 0.98rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: rgba(248, 247, 243, 0.72);
+}
+.finderBtn {
+  margin-top: 12px;
+  background: var(--ivory);
+  color: var(--ink);
+  border-color: var(--ivory);
+}
+
+/* ---------- 5 · create your own ---------- */
+.create {
+  padding: 64px var(--margin);
+  background: var(--pearl);
+  display: grid;
+  gap: 20px;
+}
+.createImage {
+  margin: -24px calc(var(--margin) * -1) 0;
+}
+.steps {
+  display: grid;
+  border-top: 1px solid var(--hairline-strong);
+}
+.steps li {
+  display: grid;
+  grid-template-columns: 2.6em 1fr;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 0.98rem;
+  font-weight: 300;
+}
+.steps span {
+  font-family: var(--font-serif);
+  color: var(--gold);
+}
+
+/* ---------- 6 · craft ---------- */
+.craft {
+  margin-inline: var(--margin);
+  border-top: 1px solid var(--hairline-strong);
+}
+.craftRow {
+  display: grid;
+  grid-template-columns: 2.6em 1fr;
+  gap: 4px 8px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.craftNo {
+  font-family: var(--font-serif);
+  color: var(--gold);
+  padding-top: 3px;
+}
+.craftRow h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.4rem;
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+.craftRow p {
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
