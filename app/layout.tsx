@@ -21,13 +21,16 @@ export const metadata: Metadata = {
   openGraph: { siteName: SITE_NAME, locale: 'en_IN', type: 'website', images: [{ url: '/og/vyoma.jpg', width: 1200, height: 630 }] },
   twitter: { card: 'summary_large_image' },
   icons: { icon: '/icon.svg' },
+  // asks dark-mode extensions built on Dark Reader (incl. Brave's Night Mode) to leave the site as designed
+  other: { 'darkreader-lock': 'true' },
 };
 
 export const viewport: Viewport = {
   themeColor: '#f8f7f3',
   width: 'device-width',
   initialScale: 1,
-  colorScheme: 'light',
+  // light only: browsers' forced dark modes must not repaint the page black around the 3D
+  colorScheme: 'only light',
 };
 
 const organization = {
