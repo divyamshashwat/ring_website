@@ -27,13 +27,13 @@ export function detectQuality(): QualityTier {
 }
 
 /**
- * Every tier renders sharp: up to 2× pixels with multisampling (cheap on the
- * tile-based GPUs in phones). PerformanceMonitor steps the pixel ratio down
- * only if a device actually struggles. The light tier saves its GPU time where
- * it does not show: no partial-transmission pass, fewer bounces in faceted stones.
+ * Pixel ratio per tier, with multisampling on every tier. Phones stop at 1.5×:
+ * a full-screen canvas at 2× with multisampling holds enough GPU memory that
+ * iOS can drop the context (a black screen). PerformanceMonitor steps the ratio
+ * down further only if a device actually struggles.
  */
 export const QUALITY = {
   high: { dpr: [1, 2] as [number, number], transmissionScale: 1 },
-  medium: { dpr: [1, 2] as [number, number], transmissionScale: 0.75 },
-  low: { dpr: [1, 2] as [number, number], transmissionScale: 0.5 },
+  medium: { dpr: [1, 1.75] as [number, number], transmissionScale: 0.75 },
+  low: { dpr: [1, 1.5] as [number, number], transmissionScale: 0.5 },
 };

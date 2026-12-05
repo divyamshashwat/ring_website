@@ -1,8 +1,9 @@
 // node mseq.mjs <url> <outprefix> <comma list of scroll fractions of page or px with 'px' suffix or 'sel:selector'>
+import { chromiumPath } from './chromium.mjs';
 import { chromium, devices } from 'playwright';
 const [url, out, list = '0'] = process.argv.slice(2);
 const browser = await chromium.launch({
-  executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome',
+  executablePath: chromiumPath(),
   args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
 });
 const ctx = await browser.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1 });

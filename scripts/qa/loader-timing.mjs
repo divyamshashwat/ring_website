@@ -1,7 +1,8 @@
 // Measures when the loader closes relative to the first rendered 3D frame.
+import { chromiumPath } from './chromium.mjs';
 import { chromium, devices } from 'playwright';
 const mode = process.argv[2] ?? 'none';
-const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome', args: mode === 'nowebgl' ? ['--disable-3d-apis'] : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const browser = await chromium.launch({ executablePath: chromiumPath(), args: mode === 'nowebgl' ? ['--disable-3d-apis'] : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const ctx = await browser.newContext({ ...devices['iPhone 13'] });
 const page = await ctx.newPage();
 const t0 = Date.now();

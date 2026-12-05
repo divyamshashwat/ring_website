@@ -158,7 +158,7 @@ export default function HeroScene({ driver, className }: { driver: HeroDriver; c
   const setSceneMounted = useUI((s) => s.setSceneMounted);
   useEffect(() => setSceneMounted(), [setSceneMounted]);
   return (
-    <Stage className={className} style={{ width: '100%', height: '100%' }} persistent fallback={<ProductStill slug={HERO_PRODUCT.slug} />} onFail={setSceneReady} camera={{ position: [0, 0.55, 7.6], fov: 26 }} onReady={setSceneReady} ariaLabel={`${HERO_PRODUCT.name}, an interactive 3D model`}>
+    <Stage className={className} style={{ width: '100%', height: '100%' }} fallback={<ProductStill slug={HERO_PRODUCT.slug} />} onFail={setSceneReady} camera={{ position: [0, 0.55, 7.6], fov: 26 }} onReady={setSceneReady} ariaLabel={`${HERO_PRODUCT.name}, an interactive 3D model`}>
       <MaterialLibraryProvider metal={HERO_PRODUCT.configuration.metal} purity={HERO_PRODUCT.configuration.purity}>
         <StudioEnvironment />
         <LightingRig follow={0.22} drift={0.05} />

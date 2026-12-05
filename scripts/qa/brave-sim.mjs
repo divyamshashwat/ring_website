@@ -6,11 +6,12 @@
 //     lost        the context is created lost and restored half a second later
 //     nomodel     the GLB model and decoders fail to download (procedural fallback)
 //     none        no interference
+import { chromiumPath } from './chromium.mjs';
 import { chromium, devices } from 'playwright';
 const mode = process.argv[2] ?? 'proto';
 const url = process.argv[3] ?? 'http://localhost:3100/?debug';
 const browser = await chromium.launch({
-  executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome',
+  executablePath: chromiumPath(),
   args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
 });
 const ctx = await browser.newContext({ ...devices['iPhone 13'] });

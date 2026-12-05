@@ -1,6 +1,7 @@
 // Phone without WebGL: the page must stay usable and show stills.
+import { chromiumPath } from './chromium.mjs';
 import { chromium, devices } from 'playwright';
-const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome', args: ['--disable-3d-apis'] });
+const browser = await chromium.launch({ executablePath: chromiumPath(), args: ['--disable-3d-apis'] });
 const ctx = await browser.newContext({ ...devices['iPhone 13'] });
 const page = await ctx.newPage();
 const errors = [];

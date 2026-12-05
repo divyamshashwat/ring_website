@@ -49,13 +49,15 @@ function ReadySignal({ onReady, name }: { onReady?: () => void; name: string }) 
 }
 
 /** A context the GPU drops is given time to come back before the scene is restarted. */
-function ContextWatch({ name, onLost }: { name: string; onLost: (why: string) => void }) {
+function ContextWatch({ name, onLost, onState }: { name: string; onLost: (why: string) => void; onState: (lost: boolean) => void }) {
   const gl = useThree((s) => s.gl);
   useEffect(() => {
     const canvas = gl.domElement;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const lost = () => {
       report('context', `${name}: lost`);
+      // a lost context paints black: hide it at once rather than show a black screen
+      onState(true);
       clearTimeout(timer);
       timer = setTimeout(() => {
         if (gl.getContext().isContextLost()) onLost('context lost and not restored');
@@ -63,6 +65,7 @@ function ContextWatch({ name, onLost }: { name: string; onLost: (why: string) =>
     };
     const restored = () => {
       clearTimeout(timer);
+      onState(false);
       report('context', `${name}: restored`);
     };
     canvas.addEventListener('webglcontextlost', lost);
@@ -72,7 +75,7 @@ function ContextWatch({ name, onLost }: { name: string; onLost: (why: string) =>
       canvas.removeEventListener('webglcontextlost', lost);
       canvas.removeEventListener('webglcontextrestored', restored);
     };
-  }, [gl, name, onLost]);
+  }, [gl, name, onLost, onState]);
   return null;
 }
 
@@ -112,6 +115,10 @@ export default function Stage({ children, className, style, camera = { position:
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [dpr, setDpr] = useState(1);
+  // the GPU dropped this context: the canvas is hidden (and the still shown) until it is back
+  const [lost, setLost] = useState(false);
+  // the tab is in the background: no frames at all, so a phone keeps GPU memory for the page that is open
+  const [hidden, setHidden] = useState(false);
   const attemptRef = useRef(0);
   const name = (ariaLabel ?? 'scene').split(',')[0];
 
@@ -146,7 +153,8 @@ export default function Stage({ children, className, style, camera = { position:
         if (entry.isIntersecting) setMounted(true);
         else if (!keep) setMounted(false);
       },
-      { rootMargin: t === 'high' ? '120% 0px 120% 0px' : '50% 0px 50% 0px' },
+      // phones: mount just ahead of the viewport, so two heavy scenes are rarely alive at once
+      { rootMargin: t === 'high' ? '120% 0px 120% 0px' : t === 'medium' ? '50% 0px 50% 0px' : '25% 0px 25% 0px' },
     );
     const view = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { rootMargin: '10% 0px 10% 0px' });
     near.observe(el);
@@ -162,17 +170,25 @@ export default function Stage({ children, className, style, camera = { position:
     if (failed) onFail?.();
   }, [failed, onFail]);
 
+  useEffect(() => {
+    const update = () => setHidden(document.hidden);
+    update();
+    document.addEventListener('visibilitychange', update);
+    return () => document.removeEventListener('visibilitychange', update);
+  }, []);
+  useEffect(() => setLost(false), [attempt]);
+
   const q = QUALITY[tier];
   // multisampling everywhere (cheap on phone GPUs); a restarted scene trades it for stability
   const antialias = attempt === 0;
   return (
     <div ref={ref} className={className} style={{ position: 'relative', ...style }} role={ariaLabel ? 'img' : undefined} aria-label={ariaLabel}>
-      {failed && fallback}
+      {(failed || lost) && fallback}
       {mounted && !failed && (
         <SceneBoundary key={attempt} onError={fail}>
           <Canvas
             dpr={dpr}
-            frameloop={visible && !paused ? 'always' : 'never'}
+            frameloop={visible && !paused && !hidden && !lost ? 'always' : 'never'}
             camera={{ position: camera.position, fov: camera.fov, near: 0.1, far: 100 }}
             gl={(defaults) =>
               createRenderer(defaults.canvas as HTMLCanvasElement, {
@@ -188,9 +204,9 @@ export default function Stage({ children, className, style, camera = { position:
               gl.transmissionResolutionScale = q.transmissionScale;
               report('scene', `${name}: renderer ready (tier ${tier}, dpr ${gl.getPixelRatio()}, aa ${antialias ? 'on' : 'off'})`);
             }}
-            style={{ position: 'absolute', inset: 0 }}
+            style={{ position: 'absolute', inset: 0, visibility: lost ? 'hidden' : 'visible' }}
           >
-            <ContextWatch name={name} onLost={fail} />
+            <ContextWatch name={name} onLost={fail} onState={setLost} />
             <PerformanceMonitor
               onDecline={() => setDpr((d) => Math.max(q.dpr[0], Math.round((d - 0.25) * 100) / 100))}
               onIncline={() => setDpr((d) => Math.min(maxDpr ?? q.dpr[1], window.devicePixelRatio, Math.round((d + 0.25) * 100) / 100))}

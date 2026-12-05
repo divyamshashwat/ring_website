@@ -1,8 +1,9 @@
 // Visual QA helper: node scripts/shot.mjs <url> <out.png> [width] [height] [waitMs]
+import { chromiumPath } from './qa/chromium.mjs';
 import { chromium } from 'playwright';
 const [url, out, w = '1440', h = '900', wait = '6000', scrollY = '0'] = process.argv.slice(2);
 const browser = await chromium.launch({
-  executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome',
+  executablePath: chromiumPath(),
   args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
 });
 const page = await browser.newPage({ viewport: { width: +w, height: +h }, deviceScaleFactor: 1 });

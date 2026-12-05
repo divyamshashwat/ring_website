@@ -1,10 +1,11 @@
 // Phone checks per page: horizontal overflow, touch targets under 44px, text under 12px.
 //   node scripts/qa/mobile-checks.mjs [path ...]
+import { chromiumPath } from './chromium.mjs';
 import { chromium, devices } from 'playwright';
 const BASE = process.env.BASE ?? 'http://localhost:3100';
 const paths = process.argv.slice(2).length ? process.argv.slice(2) : ['/', '/collections', '/products/moonga-ring', '/gemstones', '/gemstones/moonga', '/zodiac', '/find-your-stone', '/configure', '/craftsmanship', '/our-story', '/journal', '/bag', '/checkout', '/wishlist', '/consultation', '/contact', '/track-order', '/care'];
 const browser = await chromium.launch({
-  executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome',
+  executablePath: chromiumPath(),
   args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
 });
 const ctx = await browser.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1 });
